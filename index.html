@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Calculadora ganadera inteligente para estimar producción de animales como vacas, gallinas, cerdos y más." />
+  <title>Calculadora Ganadera Inteligente</title>
+
+  <!-- Preload opcional para performance -->
+  <link rel="preload" href="styles.css" as="style" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="page-shell">
+
+    <!-- ================= HERO ================= -->
+    <header class="hero" role="banner">
+      <div class="hero__badge">
+        Producción pecuaria y agroproductiva
+      </div>
+
+      <h1>Calculadora Ganadera Inteligente</h1>
+
+      <p class="hero__subtitle">
+        Selecciona uno o varios animales, registra su cantidad y producción, y obtén un análisis detallado
+        por especie con un resumen consolidado y ponderado en equivalentes mensuales.
+      </p>
+
+      <div class="hero__stats" aria-label="Características principales">
+        <article class="stat-card">
+          <span class="stat-card__label">Análisis por especie</span>
+          <strong class="stat-card__value">Dinámico</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-card__label">Cálculo consolidado</span>
+          <strong class="stat-card__value">Mensual</strong>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-card__label">Interfaz</span>
+          <strong class="stat-card__value">Responsive</strong>
+        </article>
+      </div>
+    </header>
+
+    <!-- ================= CONTENIDO PRINCIPAL ================= -->
+    <main class="main-content" role="main">
+
+      <!-- INTRO -->
+      <section class="panel intro-panel" aria-labelledby="intro-title">
+        <div class="section-heading">
+          <span class="section-heading__eyebrow">Visión general</span>
+          <h2 id="intro-title">¿Para qué sirve esta herramienta?</h2>
+        </div>
+
+        <p>
+          Esta calculadora te permite estimar la producción de distintas especies animales dentro de una unidad
+          productiva. Puedes registrar huevos, leche, carne, miel y lana, y visualizar resultados individuales
+          por animal, además de un resumen general que facilita la toma de decisiones.
+        </p>
+      </section>
+
+      <!-- PASO 1 -->
+      <section class="panel" aria-labelledby="step1-title">
+        <div class="section-heading">
+          <span class="section-heading__eyebrow">Paso 1</span>
+          <h2 id="step1-title">Selecciona los animales a evaluar</h2>
+          <p>Haz clic en una o varias tarjetas para activar sus formularios de producción.</p>
+        </div>
+
+        <div 
+          id="animalSelector" 
+          class="animal-grid" 
+          role="group"
+          aria-label="Selector de animales">
+        </div>
+      </section>
+
+      <!-- PASO 2 -->
+      <section class="panel" aria-labelledby="step2-title">
+        <div class="section-heading">
+          <span class="section-heading__eyebrow">Paso 2</span>
+          <h2 id="step2-title">Registra la producción de cada animal</h2>
+          <p>Cada formulario se adapta según la especie seleccionada.</p>
+        </div>
+
+        <!-- Feedback accesible -->
+        <div 
+          id="feedback" 
+          class="feedback" 
+          role="alert" 
+          aria-live="assertive">
+        </div>
+
+        <!-- Formularios dinámicos -->
+        <div 
+          id="dynamicForms" 
+          class="forms-grid"
+          aria-live="polite">
+        </div>
+
+        <!-- Acciones -->
+        <div class="actions" role="group" aria-label="Acciones de cálculo">
+          <button 
+            id="calculateBtn" 
+            class="btn btn--primary" 
+            type="button"
+            aria-label="Calcular producción">
+            Calcular producción
+          </button>
+
+          <button 
+            id="clearBtn" 
+            class="btn btn--secondary" 
+            type="button"
+            aria-label="Limpiar datos">
+            Limpiar todo
+          </button>
+        </div>
+      </section>
+
+      <!-- RESULTADOS -->
+      <section class="panel results-panel" aria-labelledby="results-title">
+        <div class="section-heading">
+          <span class="section-heading__eyebrow">Resultados</span>
+          <h2 id="results-title">Análisis por animal</h2>
+          <p>Consulta el detalle individual y el consolidado general.</p>
+        </div>
+
+        <!-- Estado vacío -->
+        <div id="resultsEmpty" class="empty-state" role="status">
+          <div class="empty-state__icon" aria-hidden="true">📊</div>
+          <h3>Aún no hay resultados</h3>
+          <p>
+            Selecciona animales, completa la información y presiona 
+            <strong>“Calcular producción”</strong>.
+          </p>
+        </div>
+<!-- Botón de Glosario -->
+<button id="btn-glosario" onclick="location.href='glosario.html'">
+  Ir al Glosario
+</button>
+
+<style>
+  #btn-glosario {
+    background-color: #1a5e2b;   /* Verde oscuro */
+    color: #ffffff;              /* Texto blanco */
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+  }
+
+  #btn-glosario:hover {
+    background-color: #2e8b57;   /* Verde más claro al pasar el mouse */
+  }
+</style>
+<!-- Botón de IA en index.html -->
+<div class="acciones">
+  <button id="btn-ia" onclick="location.href='ia.html'">
+    🤖 Ir al Asistente IA
+  </button>
+</div>
+
+<style>
+  #btn-ia {
+    background-color: #145a32;   /* Verde oscuro */
+    color: #ffffff;              /* Texto blanco */
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  }
+
+  #btn-ia:hover {
+    background-color: #1e8449;   /* Verde más claro al pasar el mouse */
+    transform: scale(1.05);      /* Efecto de agrandamiento */
+  }
+</style>
+        <!-- Resultados dinámicos -->
+        <div 
+          id="animalResults" 
+          class="results-grid"
+          aria-live="polite">
+        </div>
+
+        <!-- Resumen -->
+        <div 
+          id="summarySection" 
+          class="summary-card"
+          aria-live="polite">
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (nuevo) -->
+    <footer style="text-align:center; margin-top:20px; color:#5b7167; font-size:0.9rem;">
+      <p>© 2026 Calculadora Ganadera Inteligente · Herramienta de apoyo productivo</p>
+    </footer>
+
+  </div>
+
+  <!-- Script optimizado -->
+  <script src="script.js" defer></script>
+</body>
+</html>
