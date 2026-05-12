@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistente IA - Calculadora Ganadera Inteligente</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #eaf2e3;
+      color: #2c3e50;
+    }
+
+    .pagina {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 30px 20px 50px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #145a32;
+      margin-bottom: 25px;
+    }
+
+    .contenedor {
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      border-left: 6px solid #145a32;
+      overflow: hidden;
+    }
+
+    .encabezado {
+      padding: 20px 24px 10px;
+      border-bottom: 1px solid #e7e7e7;
+    }
+
+    .encabezado p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .chat-box {
+      min-height: 360px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding: 20px;
+      background: #f8fbf6;
+    }
+
+    .mensaje {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      max-width: 80%;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .mensaje.usuario {
+      margin-left: auto;
+      background: #d4efdf;
+      color: #145a32;
+      border: 1px solid #b7dfc8;
+    }
+
+    .mensaje.ia {
+      margin-right: auto;
+      background: #f4f6f7;
+      color: #2c3e50;
+      border: 1px solid #dcdfe3;
+    }
+
+    .mensaje.sistema {
+      margin-right: auto;
+      background: #fff3cd;
+      color: #7d6608;
+      border: 1px solid #f7dc6f;
+    }
+
+    .entrada {
+      padding: 18px 20px 22px;
+      background: #ffffff;
+      border-top: 1px solid #e7e7e7;
+    }
+
+    .entrada textarea {
+      width: 100%;
+      min-height: 90px;
+      resize: vertical;
+      padding: 14px;
+      border: 1px solid #cfd8dc;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .entrada textarea:focus {
+      border-color: #145a32;
+      box-shadow: 0 0 0 3px rgba(20, 90, 50, 0.12);
+    }
+
+    .acciones {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background-color: #145a32;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    }
+
+    .btn:hover {
+      background-color: #1e8449;
+      transform: translateY(-1px);
+    }
+
+    .btn.secundario {
+      background-color: #6c757d;
+    }
+
+    .btn.secundario:hover {
+      background-color: #5c636a;
+    }
+
+    .estado {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    @media (max-width: 768px) {
+      .mensaje {
+        max-width: 95%;
+      }
+
+      .pagina {
+        padding: 20px 12px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pagina">
+    <h1>🤖 Asistente IA Ganadero</h1>
+
+    <div class="contenedor">
+      <div class="encabezado">
+        <p>
+          Escribe una consulta sobre ganadería, producción, alimentación, sanidad, manejo básico o administración rural.
+          El asistente responderá usando <strong>Firebase AI Logic</strong>.
+        </p>
+      </div>
+
+      <div id="chatBox" class="chat-box">
+        <div class="mensaje ia">
+          Hola. Soy tu asistente IA ganadero. Puedes preguntarme, por ejemplo:
+          <br><br>
+          • ¿Cómo mejorar la alimentación del ganado?
+          <br>
+          • ¿Qué influye en la producción de leche?
+          <br>
+          • ¿Qué cuidados básicos requiere un ternero?
+        </div>
+      </div>
+
+      <div class="entrada">
+        <textarea
+          id="pregunta"
+          placeholder="Escribe aquí tu pregunta..."
+        ></textarea>
+
+        <div class="acciones">
+          <button class="btn" id="btnPreguntar">Preguntar a la IA</button>
+          <button class="btn secundario" onclick="location.href='index.html'">⬅ Volver al inicio</button>
+        </div>
+
+        <div id="estado" class="estado"></div>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 Calculadora Ganadera Inteligente · Módulo IA de apoyo productivo
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+    import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-ai.js";
+
+    // =========================================================
+    // PEGA AQUÍ TU firebaseConfig REAL DESDE FIREBASE
+    // Configuración del proyecto > General > Tus apps > SDK setup
+    // =========================================================
+    const firebaseConfig = {
+       apiKey: "AIzaSyD58bmY7DKqqTVBcwbbK9QDMC_yhKDg74g",
+  authDomain: "calculadora-ganadera.firebaseapp.com",
+  projectId: "calculadora-ganadera",
+  storageBucket: "calculadora-ganadera.firebasestorage.app",
+  messagingSenderId: "59107358269",
+  appId: "1:59107358269:web:61afc7d83b2bb2036a5c54"
+};
+
+    const app = initializeApp(firebaseConfig);
+
+    const ai = getAI(app, {
+      backend: new GoogleAIBackend()
+    });
+
+    const model = getGenerativeModel(ai, {
+      model: "gemini-3-flash-preview"
+    });
+
+    const chatBox = document.getElementById("chatBox");
+    const preguntaInput = document.getElementById("pregunta");
+    const estado = document.getElementById("estado");
+    const btnPreguntar = document.getElementById("btnPreguntar");
+
+    const historial = [];
+
+    function agregarMensaje(texto, tipo) {
+      const div = document.createElement("div");
+      div.className = `mensaje ${tipo}`;
+      div.textContent = texto;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function construirPrompt(usuarioPregunta) {
+      const contextoHistorial = historial
+        .slice(-6)
+        .map(item => `${item.rol}: ${item.texto}`)
+        .join("\n");
+
+      return `
+Eres un asistente virtual para una Calculadora Ganadera Inteligente.
+Responde siempre en español claro, útil y profesional.
+Enfócate principalmente en temas de ganadería, producción bovina, alimentación, sanidad básica, manejo, administración rural y buenas prácticas.
+Si el usuario hace una pregunta general, puedes responderla de forma breve.
+No inventes datos técnicos específicos si no estás seguro.
+Da recomendaciones prácticas y fáciles de entender.
+
+Historial reciente:
+${contextoHistorial}
+
+Pregunta del usuario:
+${usuarioPregunta}
+      `.trim();
+    }
+
+    async function responderIA() {
+      const pregunta = preguntaInput.value.trim();
+
+      if (!pregunta) {
+        estado.textContent = "⚠️ Por favor escribe una pregunta.";
+        return;
+      }
+
+      agregarMensaje(pregunta, "usuario");
+      historial.push({ rol: "usuario", texto: pregunta });
+
+      preguntaInput.value = "";
+      estado.textContent = "Consultando a Firebase AI Logic...";
+      btnPreguntar.disabled = true;
+      btnPreguntar.textContent = "Consultando...";
+
+      try {
+        const promptFinal = construirPrompt(pregunta);
+        const result = await model.generateContent(promptFinal);
+        const texto = result.response.text();
+
+        agregarMensaje(texto || "No se recibió texto de respuesta.", "ia");
+        historial.push({ rol: "asistente", texto: texto || "Sin respuesta de texto." });
+
+        estado.textContent = "✅ Respuesta generada correctamente.";
+      } catch (error) {
+        console.error("Error al consultar la IA:", error);
+
+        let mensaje = "Ocurrió un error al consultar la IA.";
+        if (error?.message) {
+          mensaje += " Detalle: " + error.message;
+        }
+
+        agregarMensaje(mensaje, "sistema");
+        estado.textContent = "❌ Error al generar la respuesta. Revisa la consola del navegador.";
+      } finally {
+        btnPreguntar.disabled = false;
+        btnPreguntar.textContent = "Preguntar a la IA";
+      }
+    }
+
+    btnPreguntar.addEventListener("click", responderIA);
+
+    preguntaInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        responderIA();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+/* =========================
+   VARIABLES
+========================= */
+:root {
+  --bg: #f3f7f2;
+  --surface: #ffffff;
+  --surface-alt: #f7fbf6;
+
+  --text: #183126;
+  --text-soft: #5b7167;
+
+  --primary: #2d8b57;
+  --primary-dark: #1e6f44;
+
+  --accent: #d4a84f;
+  --accent-soft: #fff5dd;
+
+  --danger: #c64a4a;
+  --danger-soft: #fdeaea;
+
+  --border: #dce8df;
+
+  --shadow: 0 10px 24px rgba(27, 65, 43, 0.08);
+  --shadow-hover: 0 18px 36px rgba(27, 65, 43, 0.18);
+
+  --radius: 20px;
+  --transition: 0.25s ease;
+}
+
+/* =========================
+   BASE
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #f8fbf7, #eef5ec);
+  color: var(--text);
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.page-shell {
+  width: min(1200px, 95%);
+  margin: 30px auto;
+}
+
+.panel {
+  background: var(--surface);
+  padding: 25px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  background: linear-gradient(135deg, #183126, #2d8b57);
+  color: #fff;
+  padding: 30px;
+  border-radius: 25px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  margin: 10px 0;
+}
+
+/* =========================
+   GRID ANIMALES
+========================= */
+.animal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* =========================
+   TARJETAS ANIMALES (🔥 MEJORADO)
+========================= */
+.animal-card {
+  position: relative;
+  background: linear-gradient(180deg, #154d01, #000000);
+  border-radius: 20px;
+  padding: 18px;
+  min-height: 160px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  cursor: pointer;
+  transition: var(--transition);
+
+  box-shadow: var(--shadow);
+}
+
+/* borde elegante */
+.animal-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+
+  background: linear-gradient(135deg, rgba(45,139,87,0.4), rgba(212,168,79,0.3));
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+.animal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.animal-card.is-selected {
+  background: #000000;
+  box-shadow: 0 20px 40px rgba(45, 139, 87, 0.25);
+}
+
+/* CHECK */
+.animal-card__check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+
+  width: 26px;
+  height: 26px;
+
+  border-radius: 50%;
+  border: 2px solid var(--border);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 0.8rem;
+  background: #fff;
+  color: transparent;
+}
+
+.animal-card.is-selected .animal-card__check {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* =========================
+   FORMULARIOS
+========================= */
+.form-card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(45,139,87,0.2);
+}
+
+/* =========================
+   BOTONES
+========================= */
+.actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn--primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn--secondary {
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+/* =========================
+   RESULTADOS
+========================= */
+.result-card {
+  background: var(--surface);
+  padding: 20px;
+  border-radius: 20px;
+  margin-top: 15px;
+  box-shadow: var(--shadow);
+}
+
+.summary-card {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--primary);
+  color: #fff;
+}
+
+/* =========================
+   FEEDBACK
+========================= */
+.feedback {
+  display: none;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.feedback.is-error {
+  display: block;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.feedback.is-success {
+  display: block;
+  background: #e6f5ec;
+  color: var(--primary);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* =========================
+   MODO OSCURO
+========================= */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #0f1a14;
+    color: #e6f2ec;
+  }
+
+  .panel,
+  .form-card,
+  .result-card {
+    background: #16241d;
+  }
+}
